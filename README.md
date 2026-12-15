@@ -13,6 +13,8 @@ Check earnings, manage your computers and request payouts from your own code. Py
 
 ## Install
 
+Published on [PyPI](https://pypi.org/project/sparehash/).
+
 ```sh
 pip install sparehash
 ```
@@ -57,12 +59,15 @@ Failures raise `SpareHashError` with `status`, `code` and `kind`. Branch on `cod
 
 ## Links
 
-- Docs: <https://sparehash.com/docs>
+- PyPI: <https://pypi.org/project/sparehash/>
+- Releases: <https://github.com/Sparehash/sparehash-python/releases> · Changelog: [CHANGELOG.md](https://github.com/Sparehash/sparehash-python/blob/main/CHANGELOG.md)
+- Docs: <https://sparehash.com/docs/sdks>
 - Website: <https://sparehash.com>
-- Support: support@sparehash.com
 - TypeScript SDK: [`@sparehash/sdk`](https://www.npmjs.com/package/@sparehash/sdk)
 - MCP server: [`@sparehash/mcp`](https://www.npmjs.com/package/@sparehash/mcp)
+- Headless miner: [sparehash-cli](https://github.com/Sparehash/sparehash-cli)
 - Issues: <https://github.com/Sparehash/sparehash-python/issues>
+- Support: support@sparehash.com
 
 ## License
 

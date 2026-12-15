@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this package. Releases: <https://github.com/Sparehash/sparehash-python/releases>.
+
+## 1.0.3 - 2026-12-15
+
+Package metadata: changelog link, classifiers, keywords and registry links in the README.
+
+## 1.0.2 - 2026-12-15
+
+`sparehash.__version__` now reports the installed package version.
+
+## 1.0.1 - 2026-12-15
+
+README rewrite with logo and badges.
+
+## 1.0.0 - 2026-12-15
+
+First public release: client for earnings, devices, payouts and notifications.
