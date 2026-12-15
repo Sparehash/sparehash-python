@@ -65,7 +65,7 @@ Failures raise `SpareHashError` with `status`, `code` and `kind`. Branch on `cod
 - Website: <https://sparehash.com>
 - TypeScript SDK: [`@sparehash/sdk`](https://www.npmjs.com/package/@sparehash/sdk)
 - MCP server: [`@sparehash/mcp`](https://www.npmjs.com/package/@sparehash/mcp)
-- Headless miner: [sparehash-cli](https://github.com/Sparehash/sparehash-cli)
+- Headless miner: [`@sparehash/cli`](https://www.npmjs.com/package/@sparehash/cli) · [`sparehash-cli`](https://pypi.org/project/sparehash-cli/) · [repo](https://github.com/Sparehash/sparehash-cli)
 - Issues: <https://github.com/Sparehash/sparehash-python/issues>
 - Support: support@sparehash.com
 
