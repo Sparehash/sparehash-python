@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sparehash"
-version = "1.0.0"
+version = "1.0.1"
 description = "Python client for the SpareHash API: earnings, computers and payouts."
 readme = "README.md"
 license = { text = "MIT" }
