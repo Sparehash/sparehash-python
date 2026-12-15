@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sparehash"
+version = "1.0.0"
+description = "Python client for the SpareHash API: earnings, computers and payouts."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Kewlify LLC", email = "support@sparehash.com" }]
+keywords = ["sparehash", "monero", "api", "sdk"]
+requires-python = ">=3.9"
+dependencies = []
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://sparehash.com"
+Documentation = "https://sparehash.com/docs/sdks"
+Repository = "https://github.com/Sparehash/sparehash-python"
+Issues = "https://github.com/Sparehash/sparehash-python/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sparehash = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
