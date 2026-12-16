@@ -168,10 +168,8 @@ class SpareHash:
         echo of what you are showing: a different value is refused (400 destination_not_saved); save the new
         destination with set_payout_coin first.
 
-        ``method`` is ``"xmr"`` (the default) or ``"cash"``. Cash pays 90% of the amount, rounded down to whole
-        cents, in dollars to the account's verified email address (the recipient picks PayPal, Venmo, bank
-        transfer or a gift card); the minimum is $5, coin_id and address are not used, and the price and cash
-        amount are set by the server (see ``cashAmountUsd`` in the answer).
+        ``method`` is ``"xmr"`` (the default and the only one: any other value is refused with 400
+        payout_method_unsupported).
 
         Always sent with an Idempotency-Key (a fresh random one unless you pass yours); automatic retries reuse
         it. To make a retry safe across calls (a timeout, a crash), generate the key yourself, store it and pass

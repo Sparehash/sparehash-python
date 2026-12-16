@@ -2,6 +2,10 @@
 
 All notable changes to this package. Releases: <https://github.com/Sparehash/sparehash-python/releases>.
 
+## 1.0.4 - 2026-12-16
+
+Payouts are Monero only: the cash payout option is removed from `request_payout` and its documentation.
+
 ## 1.0.3 - 2026-12-15
 
 Package metadata: changelog link, classifiers, keywords and registry links in the README.
