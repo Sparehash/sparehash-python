@@ -2,6 +2,10 @@
 
 All notable changes to this package. Releases: <https://github.com/Sparehash/sparehash-python/releases>.
 
+## 1.0.5 - 2026-12-22
+
+Requests identify themselves as `sparehash-python/<version>`; Python's default name is refused by Cloudflare. An answer that breaks off is a `SpareHashError` (`kind` "network") and is retried where that is safe.
+
 ## 1.0.4 - 2026-12-16
 
 Payouts are Monero only: the cash payout option is removed from `request_payout` and its documentation.

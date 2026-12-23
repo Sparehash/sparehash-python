@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import email.utils
+import http.client
 import json
 import time
 import uuid
 import urllib.error
 import urllib.parse
 import urllib.request
+from importlib.metadata import PackageNotFoundError, version as _version
 from typing import Any, Callable, Dict, List, Optional
 
 DEFAULT_BASE_URL = "https://sparehash.com/api/pool"
@@ -17,6 +19,10 @@ JSON = Dict[str, Any]
 
 _MAX_RESPONSE_BYTES = 4 << 20
 _MAX_AUTO_WAIT_S = 30.0
+try:
+    _USER_AGENT = "sparehash-python/" + _version("sparehash")
+except PackageNotFoundError:
+    _USER_AGENT = "sparehash-python"
 _LOOPBACK = {"localhost", "127.0.0.1", "::1"}
 
 
@@ -235,7 +241,8 @@ class SpareHash:
             qs = urllib.parse.urlencode({k: v for k, v in query.items() if v is not None})
             if qs:
                 url += "?" + qs
-        headers = {"Accept": "application/json"}
+        # urllib's own "Python-urllib/3.x" is refused by Cloudflare's browser check (403, error code 1010).
+        headers = {"Accept": "application/json", "User-Agent": _USER_AGENT}
         if idempotency_key is not None:
             headers["Idempotency-Key"] = idempotency_key
         if auth:
@@ -251,9 +258,16 @@ class SpareHash:
             req = urllib.request.Request(url, data=data, headers=headers, method=method)
             try:
                 with self._open(req, timeout=self.timeout) as res:
-                    return _decode(res.read(_MAX_RESPONSE_BYTES + 1))
+                    raw = res.read(_MAX_RESPONSE_BYTES + 1)
+                    # A bounded read() returns short instead of raising when the connection breaks off.
+                    if len(raw) <= _MAX_RESPONSE_BYTES and getattr(res, "length", None):
+                        raise http.client.IncompleteRead(raw, res.length)
+                    return _decode(raw)
             except urllib.error.HTTPError as err:
-                payload = _decode(err.read(_MAX_RESPONSE_BYTES + 1))
+                try:
+                    payload = _decode(err.read(_MAX_RESPONSE_BYTES + 1))
+                except (http.client.HTTPException, OSError):
+                    payload = {}  # the status line is what counts
                 if err.code == 429:
                     wait = _retry_after(err.headers.get("Retry-After"))
                     if attempt < self.max_retries and wait <= _MAX_AUTO_WAIT_S:
@@ -267,7 +281,7 @@ class SpareHash:
                     continue
                 # A 3xx surfaces here (redirects are refused) with no body worth showing.
                 raise SpareHashError(str(payload.get("error", f"HTTP {err.code}")), err.code, code=str(payload.get("code", ""))) from None
-            except (urllib.error.URLError, OSError) as err:
+            except (urllib.error.URLError, http.client.HTTPException, OSError) as err:
                 timed_out = isinstance(err, TimeoutError) or isinstance(getattr(err, "reason", None), TimeoutError)
                 if repeatable and attempt < self.max_retries:
                     attempt += 1
